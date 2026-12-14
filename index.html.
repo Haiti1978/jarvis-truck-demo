@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b0f">
+<title>JARVIS Truck Command</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0f;color:#f3f5f8;font:14px system-ui;padding:16px}
+.app{max-width:700px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 0 20px}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px}
+.logo span,.red{color:#f04444}
+.status{color:#55d69a;font-size:11px}
+.hero,.panel{background:linear-gradient(145deg,#1b171d,#11151c);border:1px solid #34303a;border-radius:16px;padding:18px;margin-bottom:12px}
+.eyebrow{color:#f04444;font-size:10px;letter-spacing:2px;font-weight:bold}
+h1{font-size:25px;margin:8px 0}
+.muted{color:#929baa}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+button{background:#171c25;border:1px solid #303744;color:white;padding:12px 5px;border-radius:10px;cursor:pointer}
+button.active,.primary{background:#481d25;border-color:#f04444}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{font-size:27px;font-weight:800;margin:12px 0}
+.panel h3{font-size:11px;letter-spacing:1px;color:#b5bdc9}
+.screen{display:none}.screen.active{display:block}
+.item{padding:12px;border:1px solid #303744;border-radius:10px;margin-top:8px;display:flex;justify-content:space-between}
+.mic{font-size:27px;width:65px;height:65px;border-radius:50%;border-color:#f04444;background:#401c23}
+.map{height:210px;border:1px solid #34434c;border-radius:12px;background:repeating-radial-gradient(ellipse at center,#172b35 0 2px,#0b151c 3px 35px);display:grid;place-items:center;color:#f04444;font-size:30px}
+.note{font-size:10px;color:#d9a6a6;margin-top:12px}
+footer{text-align:center;color:#697382;font-size:10px;padding:20px}
+@media(min-width:550px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div><div class="logo">JAR<span>VIS</span></div><div class="eyebrow">TRUCK COMMAND SYSTEM</div></div>
+<div class="status">● DEMO ONLINE</div>
+</header>
+
+<div class="hero">
+<div class="eyebrow">2008 FORD F-350</div>
+<h1>Good afternoon, Driver.</h1>
+<div class="muted">All systems standing by.</div>
+<p class="red">SIMULATION MODE</p>
+<div id="clock"></div>
+</div>
+
+<nav class="nav">
+<button class="active" onclick="show('dash',this)">⌁<br>Overview</button>
+<button onclick="show('voice',this)">◉<br>JARVIS</button>
+<button onclick="show('god',this)">◎<br>God's Eye</button>
+<button onclick="show('media',this)">♫<br>Media</button>
+</nav>
+
+<section class="screen active" id="dash">
+<div class="grid">
+<div class="panel"><h3>VEHICLE SPEED</h3><div class="metric">0 <small>MPH</small></div><div class="muted">SIMULATED</div></div>
+<div class="panel"><h3>ENGINE RPM</h3><div class="metric">0.8</div><div class="muted">x1000 RPM</div></div>
+<div class="panel"><h3>COOLANT</h3><div class="metric">190°</div><div class="muted">FAHRENHEIT</div></div>
+<div class="panel"><h3>BATTERY</h3><div class="metric">14.2 V</div><div class="muted">SIMULATED</div></div>
+</div>
+<div class="panel">
+<h3>VEHICLE CONNECTION</h3>
+<div class="item">OBD-II <span class="red">Not connected</span></div>
+<div class="item">Voice assistant <span>Ready</span></div>
+<div class="item">Live vehicle data <span class="red">Demo only</span></div>
+</div>
+</section>
+
+<section class="screen" id="voice">
+<div class="panel">
+<div class="eyebrow">VOICE INTERFACE</div>
+<h1>At your service.</h1>
+<button class="mic" onclick="listen()">🎙</button>
+<p id="voiceStatus">JARVIS standing by.</p>
+<p class="muted">Try saying: Jarvis, system status.</p>
+<div id="reply"></div>
+<p class="note">Browser voice demo only. No vehicle controls are connected.</p>
+</div>
+</section>
+
+<section class="screen" id="god">
+<div class="panel">
+<div class="eyebrow">SITUATIONAL AWARENESS</div>
+<h1>God's Eye View</h1>
+<div class="map">◎</div>
+<div class="item">Satellite catalog <span class="red">Not connected</span></div>
+<div class="item">Aircraft tracking <span class="red">Not connected</span></div>
+<div class="item">Earthquake feeds <span class="red">Planned</span></div>
+<p class="note">Concept preview. No live satellite or tracking feeds are connected.</p>
+</div>
+</section>
+
+<section class="screen" id="media">
+<div class="panel">
+<div class="eyebrow">ENTERTAINMENT</div>
+<h1>Media Center</h1>
+<button onclick="window.open('https://youtube.com')">▶ YouTube</button>
+<button onclick="window.open('https://open.spotify.com')">♫ Spotify</button>
+<button onclick="window.open('https://netflix.com')">▣ Netflix</button>
+<button onclick="window.open('https://app.plex.tv')">▤ Plex</button>
+<p class="note">Video playback should only be used while parked.</p>
+</div>
+</section>
+
+<footer>JARVIS TRUCK COMMAND • CONCEPT BUILD 0.1<br>DEMO DATA ONLY</footer>
+</div>
+<script>
+function show(id,b){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+}
+function clock(){
+document.getElementById('clock').textContent=new Date().toLocaleTimeString();
+}
+clock();setInterval(clock,1000);
+function listen(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){reply.textContent='Voice recognition is not supported in this browser. Try a sample command.';return;}
+const r=new SR();voiceStatus.textContent='Listening...';
+r.onresult=e=>{
+let q=e.results[0][0].transcript.toLowerCase();
+if(q.includes('god')){show('god',document.querySelectorAll('.nav button')[2]);reply.textContent='Opening God’s Eye.';}
+else if(q.includes('media')){show('media',document.querySelectorAll('.nav button')[3]);reply.textContent='Opening media center.';}
+else{reply.textContent='All systems standing by. Vehicle readings are simulated.';}
+if('speechSynthesis'in window)speechSynthesis.speak(new SpeechSynthesisUtterance(reply.textContent));
+};
+r.onerror=()=>voiceStatus.textContent='Microphone unavailable. Check browser permissions.';
+r.onend=()=>voiceStatus.textContent='JARVIS standing by.';
+r.start();
+}
+</script>
+</body>
+</html>
